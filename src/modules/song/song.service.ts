@@ -102,10 +102,10 @@ export class SongService {
 
     // create one job per audio file — files stay on disk until worker picks them up
     const jobs = await Promise.all(
-      audioFiles.map((f, index) =>
+      audioFiles.map((f) =>
         this.queueProducer.addSongUploadJob({
           filePath:       f.path,
-          originalName:   dto.originalNames?.[index] || f.originalname,
+          originalName:   f.originalname,
           artists:        dto.artists ?? [],
           albums:         dto.albums  ?? [],
           genres:         dto.genres  ?? [],
